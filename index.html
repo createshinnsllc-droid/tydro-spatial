@@ -1,500 +1,592 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tydro Spatial Media — 3D Virtual Tours & Content for Local Businesses</title>
-    <meta name="description" content="Interactive 3D spatial walkthroughs and viral video reels for restaurants, retail, and venues in Metro Atlanta. Boost Google Maps ranking and foot traffic.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        /* ===== DESIGN SYSTEM ===== */
-        :root {
-            --bg: #07080d;
-            --bg-card: rgba(14, 17, 28, 0.8);
-            --bg-glass: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.06);
-            --border-glow: rgba(0, 220, 255, 0.2);
-            --cyan: #00dcff;
-            --cyan-dim: rgba(0, 220, 255, 0.15);
-            --amber: #ffb703;
-            --green: #10b981;
-            --red: #ef4444;
-            --text: #f1f3f5;
-            --text-2: #a1a7b3;
-            --text-3: #636b78;
-            --radius: 16px;
-            --radius-sm: 10px;
-            --shadow: 0 24px 48px rgba(0,0,0,0.5);
-        }
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-        img { display: block; max-width: 100%; }
-        a { color: var(--cyan); text-decoration: none; }
 
-        /* ===== LAYOUT ===== */
-        .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
-        section { padding: 5rem 0; }
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CreateShinns — 3D Virtual Tours & Spatial Media for Local Businesses</title>
+<meta name="description" content="Interactive 3D spatial walkthroughs and viral video reels for restaurants, retail, and venues in Metro Atlanta. Boost Google Maps ranking and foot traffic.">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Outfit:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#ffbe2c",
+                      "surface-container-high": "#1c2b3c",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "primary-fixed-dim": "#00d9fc",
+                      "background": "#051424",
+                      "surface-container-highest": "#273647",
+                      "on-tertiary": "#412d00",
+                      "inverse-primary": "#006879",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#bac9ce",
+                      "surface-container-lowest": "#010f1f",
+                      "inverse-surface": "#d4e4fa",
+                      "secondary-fixed-dim": "#ffba27",
+                      "surface-bright": "#2c3a4c",
+                      "outline-variant": "#3b494d",
+                      "secondary": "#ffd795",
+                      "surface-container-low": "#0d1c2d",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#fcbc29",
+                      "primary-container": "#00dcff",
+                      "tertiary-fixed": "#ffdea6",
+                      "on-primary-container": "#005d6d",
+                      "outline": "#859397",
+                      "on-primary": "#003640",
+                      "secondary-fixed": "#ffdea9",
+                      "on-tertiary-fixed-variant": "#5d4200",
+                      "on-tertiary-fixed": "#271900",
+                      "on-secondary-fixed-variant": "#5e4100",
+                      "tertiary": "#ffe1af",
+                      "on-secondary-container": "#694900",
+                      "error": "#ffb4ab",
+                      "primary": "#b4efff",
+                      "on-background": "#d4e4fa",
+                      "surface-dim": "#051424",
+                      "surface-tint": "#00d9fc",
+                      "on-secondary-fixed": "#271900",
+                      "surface": "#051424",
+                      "error-container": "#93000a",
+                      "surface-variant": "#273647",
+                      "inverse-on-surface": "#233143",
+                      "primary-fixed": "#aaedff",
+                      "on-tertiary-container": "#6e4f00",
+                      "on-primary-fixed": "#001f26",
+                      "surface-container": "#122131",
+                      "on-secondary": "#422c00",
+                      "secondary-container": "#fbb400",
+                      "on-surface": "#d4e4fa"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "display-md": [
+                              "Outfit"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Outfit"
+                      ],
+                      "headline-lg-mobile": [
+                              "Outfit"
+                      ],
+                      "display-lg": [
+                              "Outfit"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-md": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "900"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "900"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "900"
+                              }
+                      ],
+                      "display-lg": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "900"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #07080d; /* Brand base background */
+            color: #d4e4fa; /* on-surface */
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
 
-        /* ===== NAV ===== */
-        nav {
-            position: sticky; top: 0; z-index: 200;
-            background: rgba(7, 8, 13, 0.85);
-            backdrop-filter: blur(20px) saturate(1.5);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 0;
+        .glass-panel:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 0 15px rgba(0, 220, 255, 0.1);
         }
-        nav .container { display: flex; justify-content: space-between; align-items: center; }
-        .nav-logo { font-family: 'Outfit'; font-weight: 900; font-size: 1.25rem; letter-spacing: -0.5px; }
-        .nav-logo span { background: linear-gradient(135deg, var(--cyan), var(--amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { color: var(--text-2); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
-        .nav-links a:hover { color: var(--text); }
-        .nav-cta {
-            background: var(--cyan); color: #000; font-weight: 700; font-size: 0.85rem;
-            padding: 0.6rem 1.25rem; border-radius: 8px;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,220,255,0.3); color: #000; }
 
-        /* ===== HERO ===== */
-        .hero {
-            min-height: 90vh; display: flex; align-items: center;
-            position: relative; overflow: hidden;
+        .btn-primary {
+            background-color: #00dcff;
+            color: #07080d;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
         }
-        .hero::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,220,255,0.06) 0%, transparent 70%);
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 220, 255, 0.4);
+            transform: scale(1.02);
         }
-        .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
-        .hero-text h1 { font-family: 'Outfit'; font-size: 3.2rem; font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1.25rem; }
-        .hero-text h1 em { font-style: normal; background: linear-gradient(135deg, var(--cyan), var(--amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-text p { color: var(--text-2); font-size: 1.15rem; max-width: 480px; margin-bottom: 2rem; }
-        .hero-stats { display: flex; gap: 2.5rem; margin-top: 2rem; }
-        .hero-stat-val { font-family: 'Outfit'; font-size: 2rem; font-weight: 800; color: var(--cyan); }
-        .hero-stat-label { font-size: 0.8rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; }
-        .hero-visual {
-            position: relative; border-radius: 20px; overflow: hidden;
-            border: 1px solid var(--border-glow);
-            box-shadow: var(--shadow), 0 0 60px rgba(0,220,255,0.08);
-            aspect-ratio: 16/10;
-        }
-        .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
-        .hero-badge {
-            position: absolute; top: 1rem; left: 1rem;
-            background: rgba(7,8,13,0.8); backdrop-filter: blur(12px);
-            border: 1px solid var(--cyan); border-radius: 999px;
-            padding: 0.35rem 0.85rem; font-size: 0.75rem; font-weight: 700;
-            color: var(--cyan); text-transform: uppercase; letter-spacing: 1px;
-        }
-        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            font-weight: 700; font-size: 1rem; padding: 0.9rem 2rem;
-            border-radius: var(--radius-sm); transition: all 0.2s;
-        }
-        .btn-fill { background: var(--cyan); color: #000; box-shadow: 0 8px 24px rgba(0,220,255,0.25); }
-        .btn-fill:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,220,255,0.4); color: #000; }
-        .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
-        .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
 
-        /* ===== SECTION HEADERS ===== */
-        .section-head { text-align: center; margin-bottom: 3.5rem; }
-        .section-head h2 { font-family: 'Outfit'; font-size: 2.4rem; font-weight: 800; margin-bottom: 0.75rem; }
-        .section-head p { color: var(--text-2); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+        .btn-outline {
+            background-color: transparent;
+            color: #00dcff;
+            border: 1px solid #00dcff;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
 
-        /* ===== DEMO VIEWER ===== */
-        #demo { background: linear-gradient(180deg, var(--bg) 0%, rgba(0,220,255,0.02) 50%, var(--bg) 100%); }
-        .demo-tabs { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 1.5rem; }
-        .demo-tab {
-            background: var(--bg-glass); border: 1px solid var(--border);
-            color: var(--text-2); padding: 0.65rem 1.5rem; border-radius: var(--radius-sm);
-            font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.25s; border-style: solid;
+        .btn-outline:hover {
+            background-color: rgba(0, 220, 255, 0.1);
+            box-shadow: inset 0 0 10px rgba(0, 220, 255, 0.2);
         }
-        .demo-tab.active, .demo-tab:hover {
-            background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan);
-            box-shadow: 0 0 16px rgba(0,220,255,0.15);
+
+        .btn-urgency {
+            background-color: #ffb703;
+            color: #07080d;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
         }
-        .demo-viewer {
-            position: relative; width: 100%; max-height: 540px; aspect-ratio: 16/9;
-            border-radius: 20px; overflow: hidden;
-            border: 1px solid var(--border-glow);
-            box-shadow: var(--shadow); background: #000; cursor: grab;
+
+        .btn-urgency:hover {
+             box-shadow: 0 0 15px rgba(255, 183, 3, 0.4);
+             transform: scale(1.02);
         }
-        .demo-viewer:active { cursor: grabbing; }
-        .demo-viewer img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.08s ease-out; }
-        .hotspot {
-            position: absolute; background: rgba(7,8,13,0.85);
-            border: 1px solid var(--cyan); backdrop-filter: blur(10px);
-            color: #fff; padding: 0.45rem 0.9rem; border-radius: 8px;
-            font-size: 0.8rem; font-weight: 700; cursor: pointer;
-            box-shadow: 0 0 14px rgba(0,220,255,0.4);
-            animation: hotspot-pulse 2.5s infinite ease-in-out;
-            transition: transform 0.2s, border-color 0.2s;
+
+        .cyan-glow-active {
+            box-shadow: 0 0 15px rgba(0, 220, 255, 0.2);
         }
-        .hotspot:hover { transform: scale(1.1); border-color: var(--amber); box-shadow: 0 0 20px rgba(255,183,3,0.5); }
-        @keyframes hotspot-pulse { 0%,100% { opacity: 0.85; } 50% { opacity: 1; filter: drop-shadow(0 0 6px var(--cyan)); } }
-        .demo-bar {
-            position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
-            background: rgba(7,8,13,0.85); backdrop-filter: blur(12px);
-            border: 1px solid var(--border); border-radius: 999px;
-            padding: 0.5rem 1.25rem; font-size: 0.8rem; color: var(--text-3); font-weight: 600;
+
+        .stat-mono {
+            font-family: 'Inter', monospace;
+            color: #00dcff;
+        }
+
+        .hotspot-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #00dcff;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 10px #00dcff, 0 0 20px #00dcff;
+            animation: pulse-glow 2s infinite;
+            cursor: pointer;
+        }
+
+        .hotspot-dot::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid rgba(0, 220, 255, 0.5);
+            border-radius: 50%;
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px #00dcff; opacity: 0.8; }
+            50% { box-shadow: 0 0 15px #00dcff, 0 0 30px #00dcff; opacity: 1; }
+            100% { box-shadow: 0 0 5px #00dcff; opacity: 0.8; }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        .hotspot-label {
+            position: absolute;
+            background: rgba(7, 8, 13, 0.8);
+            border: 1px solid rgba(0, 220, 255, 0.3);
+            color: #d4e4fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
             white-space: nowrap;
-        }
-        .demo-bar span { color: var(--cyan); }
-
-        /* ===== ROI CARDS ===== */
-        .roi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .roi-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 2rem;
-            backdrop-filter: blur(16px);
-            transition: transform 0.3s, border-color 0.3s;
-        }
-        .roi-card:hover { transform: translateY(-6px); border-color: var(--cyan); }
-        .roi-val { font-family: 'Outfit'; font-size: 2.5rem; font-weight: 900; color: var(--cyan); line-height: 1; }
-        .roi-card h3 { font-family: 'Outfit'; font-size: 1.2rem; margin: 0.75rem 0 0.5rem; }
-        .roi-card p { color: var(--text-2); font-size: 0.9rem; }
-
-        /* ===== PROCESS STEPS ===== */
-        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-        .process-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1.75rem; text-align: center;
-            position: relative;
-        }
-        .process-num {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 44px; height: 44px; border-radius: 12px;
-            background: var(--cyan-dim); border: 1px solid var(--cyan);
-            font-family: 'Outfit'; font-weight: 800; font-size: 1.1rem; color: var(--cyan);
-            margin-bottom: 1rem;
-        }
-        .process-card h3 { font-family: 'Outfit'; font-size: 1.05rem; margin-bottom: 0.5rem; }
-        .process-card p { color: var(--text-2); font-size: 0.85rem; }
-        .process-time { color: var(--amber); font-weight: 700; font-size: 0.8rem; margin-top: 0.75rem; }
-
-        /* ===== PRICING ===== */
-        .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 800px; margin: 0 auto; }
-        .price-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 2.5rem; text-align: center;
-            transition: border-color 0.3s;
-        }
-        .price-card.featured { border-color: var(--cyan); box-shadow: 0 0 40px rgba(0,220,255,0.08); }
-        .price-card h3 { font-family: 'Outfit'; font-size: 1.3rem; margin-bottom: 0.5rem; }
-        .price-amount { font-family: 'Outfit'; font-size: 3rem; font-weight: 900; color: var(--cyan); margin: 1rem 0; }
-        .price-amount small { font-size: 1rem; color: var(--text-3); font-weight: 500; }
-        .price-list { list-style: none; text-align: left; margin: 1.5rem 0; }
-        .price-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--text-2); }
-        .price-list li::before { content: '✓ '; color: var(--green); font-weight: 700; }
-
-        /* ===== CTA ===== */
-        .final-cta {
-            background: linear-gradient(135deg, rgba(0,220,255,0.06), rgba(255,183,3,0.06));
-            border: 1px solid var(--border-glow); border-radius: 24px;
-            padding: 4rem 2rem; text-align: center;
-        }
-        .final-cta h2 { font-family: 'Outfit'; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; }
-
-        /* ===== MODAL ===== */
-        .modal-overlay {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.85); z-index: 1000;
-            justify-content: center; align-items: center;
-        }
-        .modal-overlay.open { display: flex; }
-        .modal-box {
-            background: #0e1120; border: 1px solid var(--cyan);
-            border-radius: var(--radius); padding: 2.5rem;
-            max-width: 440px; width: 92%; text-align: center;
-        }
-        .modal-box h3 { color: var(--cyan); font-family: 'Outfit'; font-size: 1.4rem; margin-bottom: 1rem; }
-        .modal-close {
-            background: var(--bg-glass); border: 1px solid var(--border);
-            color: var(--text); padding: 0.6rem 1.5rem; border-radius: 8px;
-            margin-top: 1.5rem; cursor: pointer; font-weight: 600;
-        }
-        .pay-method { margin: 0.4rem 0; font-size: 0.95rem; }
-        .pay-method strong { color: var(--amber); }
-
-        /* ===== FOOTER ===== */
-        footer {
-            border-top: 1px solid var(--border); padding: 2rem 0;
-            text-align: center; color: var(--text-3); font-size: 0.85rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            transform: translate(-50%, -150%);
         }
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
-            .hero-text h1 { font-size: 2.2rem; }
-            .roi-grid, .process-grid { grid-template-columns: 1fr; }
-            .pricing-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-            .hero-stats { gap: 1.5rem; }
+        .hotspot-dot:hover .hotspot-label {
+            opacity: 1;
         }
     </style>
 </head>
-<body>
-
-<!-- NAV -->
-<nav>
-    <div class="container">
-        <div class="nav-logo"><span>TYDRO SPATIAL</span></div>
-        <div class="nav-links">
-            <a href="#demo">Live Demo</a>
-            <a href="#results">Results</a>
-            <a href="#process">Process</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#book" class="nav-cta">Book a Scan</a>
-        </div>
-    </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-inner">
-            <div class="hero-text">
-                <h1>Your customers decide <em>before they arrive.</em></h1>
-                <p>Interactive 3D spatial walkthroughs that let customers explore your restaurant, shop, or venue from their phone — boosting Google search ranking, eliminating no-shows, and driving foot traffic.</p>
-                <div class="btn-group">
-                    <a href="#demo" class="btn btn-fill">See Live Demo ↓</a>
-                    <a href="#pricing" class="btn btn-outline">View Pricing</a>
-                </div>
-                <div class="hero-stats">
-                    <div><div class="hero-stat-val">+300%</div><div class="hero-stat-label">Google Dwell Time</div></div>
-                    <div><div class="hero-stat-val">24/7</div><div class="hero-stat-label">Virtual Showroom</div></div>
-                    <div><div class="hero-stat-val">48hr</div><div class="hero-stat-label">Turnaround</div></div>
-                </div>
+<body class="antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation (Generated from JSON) -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(0,217,252,0.1)]">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-display-md text-headline-lg text-primary tracking-tighter">
+                CreateShinns
             </div>
-            <div class="hero-visual">
-                <div class="hero-badge">● Live Spatial Preview</div>
-                <img src="img/hero-restaurant.jpg" alt="Interactive 3D spatial tour of a restaurant dining room">
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- DEMO -->
-<section id="demo">
-    <div class="container">
-        <div class="section-head">
-            <h2>Interactive Demo</h2>
-            <p>Drag to pan around the venue. Click hotspots to inspect areas your customers will explore.</p>
-        </div>
-        <div class="demo-tabs">
-            <button class="demo-tab active" onclick="switchDemo('restaurant')">🏛️ Restaurant</button>
-            <button class="demo-tab" onclick="switchDemo('candy')">🍬 Candy Kitchen</button>
-        </div>
-        <div class="demo-viewer" id="demoViewer">
-            <img id="demoImg" src="img/hero-restaurant.jpg" alt="3D Spatial Tour">
-            <div id="hotspots"></div>
-            <div class="demo-bar"><span>🖱️ Drag</span> to Pan · <span>👆 Click</span> Hotspots for Details</div>
-        </div>
-    </div>
-</section>
-
-<!-- RESULTS -->
-<section id="results">
-    <div class="container">
-        <div class="section-head">
-            <h2>Why businesses invest in spatial 3D</h2>
-            <p>These aren't vanity metrics. They translate directly to more customers through your door.</p>
-        </div>
-        <div class="roi-grid">
-            <div class="roi-card">
-                <div class="roi-val">+300%</div>
-                <h3>Google Maps Dwell Time</h3>
-                <p>Interactive tours keep visitors on your Google Business listing 3x longer, pushing your ranking above competitors who only have static photos.</p>
-            </div>
-            <div class="roi-card">
-                <div class="roi-val">24/7</div>
-                <h3>Virtual Venue Showroom</h3>
-                <p>Event planners inspect private dining rooms, seating capacity, and table layouts at midnight. Your staff isn't giving tours — the 3D tour is.</p>
-            </div>
-            <div class="roi-card">
-                <div class="roi-val">3x</div>
-                <h3>Social Media Conversion</h3>
-                <p>Pairing spatial tours with high-appetite video reels converts passive scrollers into same-week foot traffic. Visual proof beats a menu link.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-    <div class="container">
-        <div class="section-head">
-            <h2>How it works</h2>
-            <p>From booking to live tour in 48 hours. Zero disruption to your business.</p>
-        </div>
-        <div class="process-grid">
-            <div class="process-card">
-                <div class="process-num">1</div>
-                <h3>Book & Deposit</h3>
-                <p>Secure your date with a 50% deposit. We schedule around your slowest hours.</p>
-                <div class="process-time">⏱ 5 minutes</div>
-            </div>
-            <div class="process-card">
-                <div class="process-num">2</div>
-                <h3>On-Site Capture</h3>
-                <p>We walk your space with spatial cameras. No furniture moved, no staff disrupted.</p>
-                <div class="process-time">⏱ 45 minutes</div>
-            </div>
-            <div class="process-card">
-                <div class="process-num">3</div>
-                <h3>Processing & Editing</h3>
-                <p>3D tour assembly + color-graded vertical reels with captions and trending audio.</p>
-                <div class="process-time">⏱ Same day</div>
-            </div>
-            <div class="process-card">
-                <div class="process-num">4</div>
-                <h3>Delivery & Upload</h3>
-                <p>You receive a shareable tour link, 3 HD reels, and Google Maps embed instructions.</p>
-                <div class="process-time">⏱ 48hr turnaround</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-    <div class="container">
-        <div class="section-head">
-            <h2>Simple, flat pricing</h2>
-            <p>No hourly billing. No surprise fees. Full commercial usage rights included.</p>
-        </div>
-        <div class="pricing-grid">
-            <div class="price-card featured">
-                <h3>Spatial Launch Package</h3>
-                <div class="price-amount">$350 <small>one-time</small></div>
-                <ul class="price-list">
-                    <li>Interactive 3D Spatial Walkthrough</li>
-                    <li>3 HD Vertical Video Reels</li>
-                    <li>Google Business Profile Embed</li>
-                    <li>Full Commercial Usage Rights</li>
-                    <li>48-Hour Turnaround</li>
-                </ul>
-                <a href="#book" class="btn btn-fill" style="width:100%;justify-content:center;" onclick="openModal()">Book Now ($175 Deposit)</a>
-            </div>
-            <div class="price-card">
-                <h3>Monthly Partner Retainer</h3>
-                <div class="price-amount">$300 <small>/month</small></div>
-                <ul class="price-list">
-                    <li>Monthly 30-min on-site refresh</li>
-                    <li>4 New Seasonal Reels per Month</li>
-                    <li>Updated 3D Tour Nodes</li>
-                    <li>Priority Scheduling</li>
-                    <li>Dedicated Content Partner</li>
-                </ul>
-                <a href="#book" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="openModal()">Start Retainer</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FINAL CTA -->
-<section id="book">
-    <div class="container">
-        <div class="final-cta">
-            <h2>Ready to let customers walk your space before they walk in?</h2>
-            <p style="color:var(--text-2);margin-bottom:1.5rem;">Only taking on 4 local business partners in Metro Atlanta this month.</p>
-            <a href="javascript:void(0)" class="btn btn-fill" onclick="openModal()">Book Your Spatial Scan →</a>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div class="container">
-        <p>© 2026 Tydro Spatial Media · CreateShinns LLC · Conyers, GA</p>
-    </div>
-</footer>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="bookingModal">
-    <div class="modal-box">
-        <h3>Book Your 3D Spatial Scan</h3>
-        <p style="color:var(--text-2);margin-bottom:1.5rem;font-size:0.95rem;">Secure your capture date with a 50% deposit ($175). Full delivery within 48 hours.</p>
-        <div class="pay-method">📲 <strong>Cash App:</strong> $TydroElite</div>
-        <div class="pay-method">💳 <strong>Zelle / Invoice:</strong> Available on request</div>
-        <p style="margin-top:1.25rem;font-size:0.85rem;color:var(--text-3);">After sending deposit, DM or text confirmation and we'll lock in your shoot date within 24 hours.</p>
-        <button class="modal-close" onclick="closeModal()">Close</button>
-    </div>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform" href="#solutions">Solutions</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform" href="#demo">Demo</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform" href="#roi">ROI</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform" href="#process">Process</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform" href="#pricing">Pricing</a>
 </div>
-
+<!-- CTA -->
+<div>
+<a class="btn-primary px-6 py-2 text-sm hidden md:inline-block" href="#pricing">Get Started</a>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-[100px]">
+<!-- HERO SECTION -->
+<section class="relative min-h-[90vh] flex items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<!-- Left Content -->
+<div class="col-span-1 md:col-span-6 z-10 space-y-8">
+<h1 class="font-display-lg text-display-lg text-on-surface">
+                        Your customers decide <span class="text-primary-container">before they arrive.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        Elevate your Google Maps ranking and drive foot traffic with immersive 3D walkthroughs. Turn online browsers into real-world buyers.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<a class="btn-primary px-8 py-4 text-center" href="#demo">See Live Demo</a>
+<a class="btn-outline px-8 py-4 text-center" href="#pricing">View Pricing</a>
+</div>
+<div class="flex flex-wrap gap-4 pt-8">
+<div class="glass-panel px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">trending_up</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">+300% Google Dwell Time</span>
+</div>
+<div class="glass-panel px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">visibility</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">24/7 Virtual Showroom</span>
+</div>
+<div class="glass-panel px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">timer</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">48hr Turnaround</span>
+</div>
+</div>
+</div>
+<!-- Right Image/Visual -->
+<div class="col-span-1 md:col-span-6 relative h-[500px] md:h-[700px] rounded-2xl overflow-hidden glass-panel border-0">
+<img alt="Hero Visualization" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" data-alt="A high-end cinematic visualization of a luxury bar interior, overlaid with glowing cyan wireframes and technical UI elements indicating a 3D spatial scan in progress. The aesthetic is deep navy void background with intense neon light-blue projection lines, conveying premium technological precision." src="img/hero-restaurant.jpg"/>
+<!-- Overlay gradient for depth -->
+<div class="absolute inset-0 bg-gradient-to-r from-[#07080d] via-transparent to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE DEMO SECTION -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]" id="demo">
+<div class="mb-12 text-center">
+<h2 class="font-display-md text-display-md text-on-surface mb-4">Interactive Demo</h2>
+<div class="inline-flex glass-panel p-1 rounded-lg">
+<button class="px-6 py-2 rounded-md bg-primary-container text-[#07080d] font-bold text-sm">Restaurant</button>
+<button class="px-6 py-2 rounded-md text-on-surface-variant hover:text-primary-container transition-colors text-sm">Candy Kitchen</button>
+</div>
+</div>
+<!-- Viewer Container -->
+<div class="relative w-full aspect-video glass-panel overflow-hidden border border-white/10 group cursor-crosshair">
+<!-- Simulated 3D Space Background -->
+<div class="absolute inset-0 bg-[url('placeholder')] bg-cover bg-center opacity-40 transition-transform duration-1000 group-hover:scale-105" data-alt="A dark, moody interior shot of a high-end restaurant dining room, lit with subtle cinematic lighting, serving as the base layer for a simulated 3D spatial viewer. The image should feel deep, luxurious, and slightly out of focus to emphasize the UI overlays."></div>
+<!-- Grid overlay to simulate 3D space -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgwLCAyMjAsIDI1NSwgMC4wNSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div>
+<!-- Hotspots -->
+<div class="hotspot-dot" style="top: 40%; left: 30%;">
+<div class="hotspot-label font-label-caps uppercase">Main Dining</div>
+</div>
+<div class="hotspot-dot" style="top: 60%; left: 70%;">
+<div class="hotspot-label font-label-caps uppercase">Reserve Table</div>
+</div>
+<div class="hotspot-dot" style="top: 30%; left: 55%;">
+<div class="hotspot-label font-label-caps uppercase">Open Kitchen</div>
+</div>
+<!-- UI Overlays -->
+<div class="absolute top-4 right-4 glass-panel p-2 flex gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 0;">360</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-white" style="font-variation-settings: 'FILL' 0;">fullscreen</span>
+</div>
+<!-- Bottom Control Bar -->
+<div class="absolute bottom-0 inset-x-0 h-12 bg-black/60 backdrop-blur-md flex items-center justify-center border-t border-white/10">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">pan_tool</span> Drag to Pan <span class="text-primary-container mx-2">•</span> <span class="material-symbols-outlined text-sm">touch_app</span> Click Hotspots
+                    </span>
+</div>
+</div>
+</section>
+<!-- BEFORE / AFTER SECTION -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]">
+<div class="text-center mb-12">
+<h2 class="font-display-md text-display-md text-on-surface">The Spatial Transformation</h2>
+</div>
+<div class="relative w-full aspect-[2/1] rounded-2xl overflow-hidden border border-white/10">
+<img alt="Before and After Comparison" class="w-full h-full object-cover" data-alt="A side-by-side split screen image showing a retail store interior. The left side is a standard, somewhat flat photograph labeled 'BEFORE'. The right side shows the same interior transformed into a vibrant, deep blue cinematic environment heavily overlaid with glowing cyan geometric wireframes, bounding boxes, and data points, labeled 'AFTER', demonstrating the spatial 3D mapping process." src="img/before-after.jpg"/>
+</div>
+</section>
+<!-- ROI RESULTS (Bento Grid Style) -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]" id="roi">
+<div class="mb-12">
+<h2 class="font-display-md text-display-md text-on-surface max-w-2xl">Why businesses invest in <span class="text-primary-container">spatial 3D</span></h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-panel p-8 flex flex-col justify-between h-[300px] relative overflow-hidden transition-all duration-300">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+<div>
+<div class="text-primary-container mb-4">
+<span class="material-symbols-outlined text-3xl">public</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Google Maps</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Boost your local SEO visibility.</p>
+</div>
+<div class="mt-auto">
+<div class="stat-mono text-4xl font-bold mb-1">+300%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase">Dwell Time</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-8 flex flex-col justify-between h-[300px] relative overflow-hidden transition-all duration-300">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">event_available</span>
+</div>
+<div>
+<div class="text-primary-container mb-4">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Automated</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Let the space sell itself constantly.</p>
+</div>
+<div class="mt-auto">
+<div class="stat-mono text-4xl font-bold mb-1">24/7</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase">Venue Bookings</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel p-8 flex flex-col justify-between h-[300px] relative overflow-hidden transition-all duration-300">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">share</span>
+</div>
+<div>
+<div class="text-primary-container mb-4">
+<span class="material-symbols-outlined text-3xl">campaign</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Social Reach</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Highly shareable immersive content.</p>
+</div>
+<div class="mt-auto">
+<div class="stat-mono text-4xl font-bold mb-1">3x</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase">Conversion Rate</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]" id="process">
+<div class="mb-12">
+<h2 class="font-display-md text-display-md text-on-surface">Seamless Process</h2>
+</div>
+<div class="flex flex-col space-y-4">
+<!-- Step 1 -->
+<div class="glass-panel p-6 flex items-center justify-between group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full border border-primary-container flex items-center justify-center text-primary-container font-bold text-xl group-hover:bg-primary-container group-hover:text-black transition-colors">1</div>
+<h4 class="font-headline-lg text-[24px] text-on-surface">Book &amp; Deposit</h4>
+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase bg-surface-container-high px-3 py-1 rounded">5 min</div>
+</div>
+<!-- Step 2 -->
+<div class="glass-panel p-6 flex items-center justify-between group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full border border-primary-container flex items-center justify-center text-primary-container font-bold text-xl group-hover:bg-primary-container group-hover:text-black transition-colors">2</div>
+<h4 class="font-headline-lg text-[24px] text-on-surface">On-Site Capture</h4>
+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase bg-surface-container-high px-3 py-1 rounded">45 min</div>
+</div>
+<!-- Step 3 -->
+<div class="glass-panel p-6 flex items-center justify-between group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full border border-primary-container flex items-center justify-center text-primary-container font-bold text-xl group-hover:bg-primary-container group-hover:text-black transition-colors">3</div>
+<h4 class="font-headline-lg text-[24px] text-on-surface">Processing &amp; Editing</h4>
+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase bg-surface-container-high px-3 py-1 rounded">Same Day</div>
+</div>
+<!-- Step 4 -->
+<div class="glass-panel p-6 flex items-center justify-between group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full border border-primary-container flex items-center justify-center text-primary-container font-bold text-xl group-hover:bg-primary-container group-hover:text-black transition-colors">4</div>
+<h4 class="font-headline-lg text-[24px] text-on-surface">Delivery &amp; Upload</h4>
+</div>
+<div class="font-label-caps text-label-caps text-primary-container uppercase border border-primary-container/30 px-3 py-1 rounded">48hr</div>
+</div>
+</div>
+</section>
+<!-- PRICING -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]" id="pricing">
+<div class="text-center mb-12">
+<h2 class="font-display-md text-display-md text-on-surface mb-4">Transparent Pricing</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Simple, straightforward investment for spatial dominance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+<!-- Package 1 (Featured) -->
+<div class="glass-panel p-8 relative border-primary-container/30 cyan-glow-active transform md:-translate-y-4">
+<div class="absolute top-0 right-0 bg-primary-container text-black font-label-caps text-label-caps px-4 py-1 rounded-bl-lg uppercase font-bold">Most Popular</div>
+<h3 class="font-headline-lg text-[28px] text-on-surface mb-2">Spatial Launch Package</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-display-lg text-[56px] text-on-surface">$350</span>
+<span class="font-body-md text-on-surface-variant">one-time</span>
+</div>
+<ul class="space-y-4 mb-8 font-body-md text-on-surface-variant">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Up to 3,000 sq ft scan</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Google Street View integration</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> 5 Custom Interactive Hotspots</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> 3 Months free hosting</li>
+</ul>
+<button class="w-full btn-primary py-4" onclick="document.getElementById('bookingModal').classList.add('open')">Book Now ($175 Deposit)</button>
+</div>
+<!-- Package 2 -->
+<div class="glass-panel p-8 flex flex-col justify-between border-white/5">
+<div>
+<h3 class="font-headline-lg text-[28px] text-on-surface mb-2">Monthly Partner Retainer</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-display-lg text-[56px] text-[#ffb703]">$300</span>
+<span class="font-body-md text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8 font-body-md text-on-surface-variant">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[#ffb703] text-sm">check_circle</span> Quarterly re-scans (seasonal)</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[#ffb703] text-sm">check_circle</span> Unlimited Hotspot updates</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-[#ffb703] text-sm">check_circle</span> Priority support &amp; hosting</li>
+</ul>
+</div>
+<button class="w-full btn-outline py-4 border-[#ffb703] text-[#ffb703] hover:bg-[#ffb703]/10 hover:shadow-[inset_0_0_10px_rgba(255,183,3,0.2)]" onclick="document.getElementById('bookingModal').classList.add('open')">Start Retainer</button>
+</div>
+</div>
+</section>
+<!-- FINAL CTA -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-[128px]">
+<div class="glass-panel p-12 md:p-20 text-center relative overflow-hidden border-primary-container/20">
+<!-- Abstract Background effect inside CTA -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<h2 class="font-display-md text-[40px] md:text-display-md text-on-surface max-w-3xl mx-auto mb-8 relative z-10 leading-tight">
+                    Ready to let customers walk your space before they walk in?
+                </h2>
+<a class="btn-primary inline-block px-10 py-5 text-lg relative z-10 cursor-pointer" onclick="document.getElementById('bookingModal').classList.add('open')">Book Your Spatial Scan →</a>
+</div>
+</section>
+</main>
+<!-- Footer (Generated from JSON structure) -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto gap-gutter">
+<div class="font-display-md text-body-lg text-primary">
+                CreateShinns
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary-container transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary-container transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary-container transition-colors" href="#">Contact</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary-container transition-colors" href="#">Twitter</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary-container transition-colors" href="#">LinkedIn</a>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-right">
+                © 2026 CreateShinns LLC · Spatial Media Division · Conyers, GA
+            </div>
+</div>
+</footer>
+<!-- BOOKING MODAL -->
+<div class="fixed inset-0 bg-black/85 z-[1000] hidden justify-center items-center" id="bookingModal" style="display:none;">
+<div class="bg-[#0e1120] border border-[#00dcff] rounded-2xl p-10 max-w-[440px] w-[92%] text-center">
+<h3 class="text-[#00dcff] font-display-md text-[28px] mb-4">Book Your 3D Spatial Scan</h3>
+<p class="text-on-surface-variant mb-6 text-[15px]">Secure your capture date with a 50% deposit ($175). Full delivery within 48 hours.</p>
+<div class="mb-2 text-[16px]">📲 <span class="text-[#ffb703] font-bold">Cash App:</span> $TydroElite</div>
+<div class="mb-2 text-[16px]">💳 <span class="text-[#ffb703] font-bold">Zelle / Invoice:</span> Available on request</div>
+<p class="mt-5 text-[13px] text-on-surface-variant">After sending deposit, DM or text confirmation and we'll lock in your shoot date within 24 hours.</p>
+<button class="mt-6 bg-white/5 border border-white/10 text-on-surface px-6 py-3 rounded-lg cursor-pointer font-semibold hover:border-[#00dcff] transition-colors" onclick="document.getElementById('bookingModal').style.display='none'">Close</button>
+</div>
+</div>
 <script>
-// === DEMO DATA ===
-const scenes = {
-    restaurant: {
-        img: "img/hero-restaurant.jpg",
-        spots: [
-            { title: "📍 Main Dining", top: "45%", left: "22%", info: "Main dining hall · Seats 85 · Full 3D seating layout" },
-            { title: "📍 Open Kitchen", top: "35%", left: "72%", info: "Live kitchen view · Customers see food preparation" },
-            { title: "📍 Reserve Table", top: "55%", left: "50%", info: "High-ticket reservation seating · VIP area" }
-        ]
-    },
-    candy: {
-        img: "img/hero-candy.jpg",
-        spots: [
-            { title: "📍 Copper Pots", top: "42%", left: "15%", info: "Live praline & caramel cooking demo station" },
-            { title: "📍 Marble Slab", top: "65%", left: "42%", info: "Hand-poured fudge production area" },
-            { title: "📍 Display Counter", top: "50%", left: "75%", info: "Customer-facing finished product showcase" }
-        ]
-    }
-};
-
-function switchDemo(key) {
-    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
-    event.target.classList.add('active');
-    document.getElementById('demoImg').src = scenes[key].img;
-    renderHotspots(key);
-}
-
-function renderHotspots(key) {
-    const c = document.getElementById('hotspots');
-    c.innerHTML = '';
-    scenes[key].spots.forEach(s => {
-        const el = document.createElement('div');
-        el.className = 'hotspot';
-        el.style.top = s.top;
-        el.style.left = s.left;
-        el.textContent = s.title;
-        el.onclick = () => alert(s.info);
-        c.appendChild(el);
-    });
-}
-
-// === PAN INTERACTION ===
-let dragging = false, sx, sy, tx = 0, ty = 0;
-const viewer = document.getElementById('demoViewer');
-const dimg = document.getElementById('demoImg');
-viewer.addEventListener('mousedown', e => { dragging = true; sx = e.clientX - tx; sy = e.clientY - ty; });
-window.addEventListener('mouseup', () => dragging = false);
-viewer.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    tx = (e.clientX - sx) * 0.15;
-    ty = (e.clientY - sy) * 0.15;
-    dimg.style.transform = `scale(1.08) translate(${tx}px, ${ty}px)`;
+// Modal open/close
+document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
 });
-// Touch support
-viewer.addEventListener('touchstart', e => { dragging = true; sx = e.touches[0].clientX - tx; sy = e.touches[0].clientY - ty; }, {passive:true});
-viewer.addEventListener('touchend', () => dragging = false);
-viewer.addEventListener('touchmove', e => {
-    if (!dragging) return;
-    tx = (e.touches[0].clientX - sx) * 0.15;
-    ty = (e.touches[0].clientY - sy) * 0.15;
-    dimg.style.transform = `scale(1.08) translate(${tx}px, ${ty}px)`;
-}, {passive:true});
-
-// === MODAL ===
-function openModal() { document.getElementById('bookingModal').classList.add('open'); }
-function closeModal() { document.getElementById('bookingModal').classList.remove('open'); }
-
-// Init
-renderHotspots('restaurant');
+document.querySelectorAll('[onclick*="bookingModal"]').forEach(function(el) {
+    el.addEventListener('click', function() {
+        document.getElementById('bookingModal').style.display = 'flex';
+    });
+});
 </script>
-</body>
-</html>
+</body></html>
